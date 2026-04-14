@@ -3,50 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virginia Weather Alerts — Plain English</title>
+<title>VA Weather Alerts — Plain English · DugganUSA Demo</title>
+<meta name="description" content="Live National Weather Service alerts for Virginia, translated into plain English. A 400-line demo by DugganUSA LLC showing what a free government feed and honest engineering can do.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0e14;--bg-2:#0f1520;--panel:#141b28;--panel-2:#1a2230;--ink:#e8eef5;--dim:#8b9bab;--accent:#7aa7ff;--accent-2:#b794f6;--extreme:#ff4757;--severe:#ff9e57;--moderate:#ffd166;--minor:#5fd97f;--unknown:#8b9bab;--line:rgba(255,255,255,0.06)}
+  :root{--bg:#0a0e14;--bg-2:#0f1520;--panel:#141b28;--panel-2:#1a2230;--ink:#e8eef5;--dim:#8b9bab;--accent:#7aa7ff;--accent-2:#b794f6;--mint:#5fd97f;--extreme:#ff4757;--severe:#ff9e57;--moderate:#ffd166;--minor:#5fd97f;--unknown:#8b9bab;--line:rgba(255,255,255,0.06);--code-bg:#0b1220}
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg) radial-gradient(1200px 700px at 85% -10%,rgba(122,167,255,0.12) 0%,rgba(122,167,255,0) 60%),radial-gradient(900px 600px at 10% 110%,rgba(183,148,246,0.1) 0%,rgba(183,148,246,0) 55%);background-attachment:fixed;color:var(--ink);font:16px/1.55 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding:48px 24px 96px}
-  .wrap{max-width:1100px;margin:0 auto}
-  header{margin-bottom:40px}
-  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:12px}
-  h1{font-size:clamp(36px,6vw,56px);font-weight:800;margin:0 0 16px;letter-spacing:-0.02em;line-height:1.05;background:linear-gradient(135deg,#fff 0%,#8b9bab 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .lede{font-size:18px;color:var(--dim);max-width:640px;line-height:1.6}
+  html,body{margin:0;padding:0;scroll-behavior:smooth}
+  body{background:var(--bg) radial-gradient(1400px 800px at 85% -15%,rgba(122,167,255,0.12) 0%,rgba(122,167,255,0) 60%),radial-gradient(1100px 700px at 10% 110%,rgba(183,148,246,0.1) 0%,rgba(183,148,246,0) 55%);background-attachment:fixed;color:var(--ink);font:16px/1.55 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,14,20,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .inner{display:flex;justify-content:space-between;align-items:center;padding:14px 0;max-width:1100px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700}
+  .brand-logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0e14;font-size:14px;font-family:'JetBrains Mono',monospace}
+  .brand span{font-size:14px;letter-spacing:0.5px}
+  .brand .muted{color:var(--dim);font-weight:400}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:24px}
+  nav a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+  nav a:hover{color:var(--ink)}
+  nav a.cta{padding:8px 16px;background:var(--accent);color:#0a0e14;border-radius:8px;font-weight:700}
+  nav a.cta:hover{background:var(--accent-2);color:#0a0e14}
+  @media (max-width:640px){nav ul{gap:16px}nav ul li:not(:last-child):not(:first-child){display:none}}
+  section{padding:64px 0;scroll-margin-top:80px}
+  section.hero{padding:80px 0 48px}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  h1{font-size:clamp(36px,6vw,64px);font-weight:800;margin:0 0 18px;letter-spacing:-0.02em;line-height:1.04;background:linear-gradient(135deg,#fff 0%,#8b9bab 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin:0 0 14px;letter-spacing:-0.02em;line-height:1.1}
+  h3{font-size:20px;font-weight:700;margin:0 0 8px;letter-spacing:-0.01em}
+  .lede{font-size:19px;color:var(--dim);max-width:680px;line-height:1.6}
   .lede b{color:var(--ink)}
-  .meta-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:14px}
+  .meta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:14px}
   .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-radius:100px;border:1px solid var(--line)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--minor);box-shadow:0 0 12px var(--minor);animation:pulse 2s infinite}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.45}}
   .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:32px 0 40px}
   .scard{background:var(--panel);padding:20px;border-radius:14px;border:1px solid var(--line);transition:transform 0.2s,border-color 0.2s}
   .scard:hover{transform:translateY(-2px);border-color:rgba(122,167,255,0.3)}
   .scard .num{font-size:36px;font-weight:800;line-height:1;letter-spacing:-0.02em;font-family:'JetBrains Mono',monospace}
   .scard .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin-top:8px;font-weight:600}
-  .scard.extreme .num{color:var(--extreme)}
-  .scard.severe .num{color:var(--severe)}
-  .scard.moderate .num{color:var(--moderate)}
-  .scard.minor .num{color:var(--minor)}
-  .scard.total .num{color:var(--accent)}
+  .scard.extreme .num{color:var(--extreme)}.scard.severe .num{color:var(--severe)}.scard.moderate .num{color:var(--moderate)}.scard.minor .num{color:var(--minor)}.scard.total .num{color:var(--accent)}
   #alerts{display:flex;flex-direction:column;gap:16px}
   .alert{background:var(--panel);border-radius:16px;padding:24px 28px;border:1px solid var(--line);border-left:4px solid var(--unknown);transition:all 0.2s}
   .alert:hover{border-color:rgba(255,255,255,0.12);transform:translateX(2px)}
-  .alert.extreme{border-left-color:var(--extreme)}
-  .alert.severe{border-left-color:var(--severe)}
-  .alert.moderate{border-left-color:var(--moderate)}
-  .alert.minor{border-left-color:var(--minor)}
+  .alert.extreme{border-left-color:var(--extreme)}.alert.severe{border-left-color:var(--severe)}.alert.moderate{border-left-color:var(--moderate)}.alert.minor{border-left-color:var(--minor)}
   .ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
   .atitle{font-size:22px;font-weight:700;margin:0;letter-spacing:-0.01em}
   .badge{padding:4px 12px;border-radius:100px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
-  .badge.extreme{background:rgba(255,71,87,0.15);color:var(--extreme)}
-  .badge.severe{background:rgba(255,158,87,0.15);color:var(--severe)}
-  .badge.moderate{background:rgba(255,209,102,0.15);color:var(--moderate)}
-  .badge.minor{background:rgba(95,217,127,0.15);color:var(--minor)}
-  .badge.unknown{background:rgba(139,155,171,0.15);color:var(--unknown)}
+  .badge.extreme{background:rgba(255,71,87,0.15);color:var(--extreme)}.badge.severe{background:rgba(255,158,87,0.15);color:var(--severe)}.badge.moderate{background:rgba(255,209,102,0.15);color:var(--moderate)}.badge.minor{background:rgba(95,217,127,0.15);color:var(--minor)}.badge.unknown{background:rgba(139,155,171,0.15);color:var(--unknown)}
   .plain{background:linear-gradient(135deg,rgba(122,167,255,0.1) 0%,rgba(183,148,246,0.08) 100%);border:1px solid rgba(122,167,255,0.18);padding:16px 20px;border-radius:12px;margin:16px 0;font-size:15px;line-height:1.6}
   .plain .label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
   .ameta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-top:12px}
@@ -58,33 +63,174 @@
   .empty .icon{font-size:48px;margin-bottom:16px;opacity:0.6}
   .lbar{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;border-radius:100px;animation:load 1.5s infinite}
   @keyframes load{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  footer{margin-top:64px;padding-top:32px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center;line-height:1.8}
+  .how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:32px}
+  .how-card{background:var(--panel);padding:24px;border-radius:14px;border:1px solid var(--line)}
+  .how-card .step{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--accent);color:#0a0e14;border-radius:50%;font-weight:800;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-size:13px}
+  .how-card p{color:var(--dim);margin:0;font-size:14px;line-height:1.6}
+  .tabs{display:flex;gap:4px;margin-top:24px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tab{padding:10px 18px;background:none;border:none;color:var(--dim);font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;font-weight:600;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .code-panel{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+  .code-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,0.2)}
+  .code-head .file{color:var(--dim);font-family:'JetBrains Mono',monospace;font-size:12px}
+  .copy-btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:4px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:background 0.15s}
+  .copy-btn:hover{background:var(--accent);color:#0a0e14;border-color:var(--accent)}
+  .copy-btn.copied{background:var(--mint);color:#0a0e14;border-color:var(--mint)}
+  pre{margin:0;padding:20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6}
+  code{color:#d0d8e3}
+  .kw{color:#ff8cb0}.str{color:#8be9a6}.num{color:#f1c26c}.com{color:#6b7a90;font-style:italic}.fn{color:var(--accent)}.op{color:#b794f6}
+  .ip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px}
+  .ip-card{background:var(--panel);padding:20px;border-radius:14px;border:1px solid var(--line);transition:transform 0.2s,border-color 0.2s}
+  .ip-card:hover{transform:translateY(-2px);border-color:rgba(122,167,255,0.3)}
+  .ip-card .ico{font-size:28px;margin-bottom:10px;display:block}
+  .ip-card h4{margin:0 0 6px;font-size:16px;font-weight:700}
+  .ip-card p{margin:0;color:var(--dim);font-size:13px;line-height:1.5}
+  .ip-card a{display:inline-block;margin-top:10px;color:var(--accent);text-decoration:none;font-size:13px;font-weight:600}
+  .ip-card a:hover{color:var(--accent-2)}
+  footer{margin-top:64px;padding:48px 0;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center;line-height:1.9}
   footer a{color:var(--accent);text-decoration:none}
   footer a:hover{color:var(--accent-2)}
-  @media (max-width:640px){body{padding:24px 16px 60px}.alert{padding:18px 20px}.atitle{font-size:18px}.ahead{flex-direction:column;align-items:flex-start}}
+  .built{display:inline-block;margin-top:16px;padding:12px 20px;background:var(--panel);border-radius:100px;border:1px solid var(--line);color:var(--dim);font-size:13px}
+  .built b{color:var(--ink)}
+  @media (max-width:640px){section{padding:48px 0}section.hero{padding:48px 0 24px}.alert{padding:18px 20px}.atitle{font-size:18px}.ahead{flex-direction:column;align-items:flex-start}pre{font-size:12px}}
 </style>
 </head>
 <body>
+
+<nav><div class="inner">
+  <a href="#top" class="brand">
+    <span class="brand-logo">D</span>
+    <span>DugganUSA <span class="muted">· VA Weather Demo</span></span>
+  </a>
+  <ul>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#how">How</a></li>
+    <li><a href="#code">Code</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://github.com/pduggusa/va-weather-alerts" class="cta" target="_blank" rel="noopener">GitHub ↗</a></li>
+  </ul>
+</div></nav>
+
+<div id="top"></div>
+
 <div class="wrap">
-<header>
-  <div class="eyebrow">Virginia · Live National Weather Service feed</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Virginia · Live NWS feed · plain-English translation layer</div>
   <h1>What the weather is actually saying to you right now.</h1>
-  <p class="lede">The National Weather Service publishes every warning, watch, and advisory for Virginia as a machine-readable feed. This page pulls it <b>live</b> every 60 seconds and translates each alert into <b>plain English</b>. No jargon. Just what it means for your Tuesday.</p>
+  <p class="lede">The National Weather Service publishes every warning, watch, and advisory for Virginia as a machine-readable feed. This page pulls it <b>live</b> every 60 seconds and translates each alert into <b>plain English</b>. No jargon. No AI round-trip. No key required. Just what the weather means for your Tuesday.</p>
   <div class="meta-row">
     <span class="pill"><span class="dot"></span><span id="status">Loading…</span></span>
     <span id="updated"></span>
     <span>Auto-refresh: <b>60s</b></span>
     <span>Source: <b>api.weather.gov</b></span>
   </div>
-</header>
-<section id="ssect" style="display:none"><div class="summary" id="summary"></div></section>
-<section id="alerts"><div class="loading"><div class="lbar"></div><p style="margin-top:16px;color:var(--dim)">Asking the National Weather Service what's happening in Virginia…</p></div></section>
+</section>
+
+<!-- LIVE DASHBOARD -->
+<section id="live">
+  <div id="ssect" style="display:none"><div class="summary" id="summary"></div></div>
+  <div id="alerts"><div class="loading"><div class="lbar"></div><p style="margin-top:16px;color:var(--dim)">Asking the National Weather Service what's happening in Virginia…</p></div></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="eyebrow">How it works</div>
+  <h2>Three ideas. One HTML file.</h2>
+  <p class="lede">Nothing here is novel. The restraint is the point.</p>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="step">1</div>
+      <h3>The NWS publishes a live feed</h3>
+      <p><code>api.weather.gov/alerts/active?area=VA</code> returns GeoJSON with every active alert for Virginia. It's free, it's public, no key needed.</p>
+    </div>
+    <div class="how-card">
+      <div class="step">2</div>
+      <h3>The browser fetches it directly</h3>
+      <p>No backend. No server. The browser calls the NWS over HTTPS, refreshes every 60 seconds. If your device is on, the dashboard is current.</p>
+    </div>
+    <div class="how-card">
+      <div class="step">3</div>
+      <h3>A 50-entry glossary does the translating</h3>
+      <p>Each alert type (Tornado Warning, Heat Advisory, Flash Flood, etc.) maps to a short plain-English explanation. Local lookup. No AI. No round trip.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CODE -->
+<section id="code">
+  <div class="eyebrow">Copy, paste, ship</div>
+  <h2>The whole API call.</h2>
+  <p class="lede">Five examples. Pick your language. Each one pulls the live Virginia alerts in under 10 lines.</p>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-t="curl">curl</button>
+    <button class="tab" data-t="js">JavaScript</button>
+    <button class="tab" data-t="py">Python</button>
+    <button class="tab" data-t="go">Go</button>
+    <button class="tab" data-t="node">Node.js</button>
+  </div>
+  <div class="code-panel">
+    <div class="code-head"><span class="file" id="fname">fetch.sh</span><button class="copy-btn" id="copy">Copy</button></div>
+    <pre id="codebox"><code></code></pre>
+  </div>
+</section>
+
+<!-- OUR IP -->
+<section id="about">
+  <div class="eyebrow">About the builder</div>
+  <h2>DugganUSA. 35 patents. One HTML file for Logan.</h2>
+  <p class="lede">This demo took one sitting. Behind it sits seven years of pattern work, a 10.9M-document corpus, and an agent-augmented pod design that ships faster than most teams can scope.</p>
+  <div class="ip-grid">
+    <div class="ip-card">
+      <span class="ico">🧈</span>
+      <h4>Butterbot</h4>
+      <p>Our AI agent. Five-model council (GPT-4o, Claude, Gemini, Mistral, DeepSeek), custom architecture, patent-pending.</p>
+      <a href="https://www.dugganusa.com" target="_blank" rel="noopener">dugganusa.com ↗</a>
+    </div>
+    <div class="ip-card">
+      <span class="ico">🛡️</span>
+      <h4>AIPM Defense</h4>
+      <p>Per-vendor AI visibility control with audit-log receipts. Choose which AIs see your content. Prove it. Patent #104 filing.</p>
+      <a href="https://aipmsec.com/defense/" target="_blank" rel="noopener">aipmsec.com/defense ↗</a>
+    </div>
+    <div class="ip-card">
+      <span class="ico">📡</span>
+      <h4>STIX 2.1 Threat Feed</h4>
+      <p>1.07M+ IOCs across 275+ consumers in 46 countries. Microsoft, AT&T, Starlink pull daily. Free tier available.</p>
+      <a href="https://analytics.dugganusa.com/api/v1/stix-feed" target="_blank" rel="noopener">analytics.dugganusa.com ↗</a>
+    </div>
+    <div class="ip-card">
+      <span class="ico">🔍</span>
+      <h4>AIPM Leaderboard</h4>
+      <p>776+ audits across 228 domains. 8-signal scoring (robots.txt, JSON-LD, semantic HTML, sitemap, meta, llms.txt, NLWeb, analytics).</p>
+      <a href="https://aipmsec.com" target="_blank" rel="noopener">aipmsec.com ↗</a>
+    </div>
+    <div class="ip-card">
+      <span class="ico">📚</span>
+      <h4>Epstein Files Search</h4>
+      <p>400,000+ DOJ documents cross-indexed with 2M+ ICIJ Offshore Leaks. Full-text, free, no login.</p>
+      <a href="https://epstein.dugganusa.com" target="_blank" rel="noopener">epstein.dugganusa.com ↗</a>
+    </div>
+    <div class="ip-card">
+      <span class="ico">📝</span>
+      <h4>The Blog</h4>
+      <p>1,641+ posts. Honest receipts. Forensic writeups. Pattern 38-49 documented. The failure IS the product.</p>
+      <a href="https://www.dugganusa.com" target="_blank" rel="noopener">dugganusa.com ↗</a>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <p>Data: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">api.weather.gov</a> · a free public service of NOAA / the National Weather Service.<br>
-  Plain-English translations are local — the page never sends your data anywhere. Refreshes client-side every 60 seconds.<br>
-  Built by <a href="https://www.dugganusa.com" target="_blank" rel="noopener">DugganUSA</a> to show that a government feed + one HTML file can outclass most commercial dashboards.</p>
+  <p>Data: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">api.weather.gov</a> · NOAA / National Weather Service.<br>
+  This page makes no outbound connections except to the NWS. No tracking. No cookies. No AI round-trip.<br>
+  Source: <a href="https://github.com/pduggusa/va-weather-alerts" target="_blank" rel="noopener">github.com/pduggusa/va-weather-alerts</a></p>
+  <div class="built">Built by <b>DugganUSA LLC</b> — Minneapolis · <a href="https://www.dugganusa.com" target="_blank" rel="noopener">dugganusa.com</a></div>
 </footer>
+
 </div>
+
 <script>
 const API="https://api.weather.gov/alerts/active?area=VA";
 const GLOSSARY={"Tornado Warning":"A tornado has been spotted or picked up on radar. Take shelter NOW — interior room, lowest floor, away from windows. This is not a drill.","Tornado Watch":"Conditions are right for tornadoes to form in the next few hours. Stay alert, keep a phone nearby, know where you'd go if one hits.","Severe Thunderstorm Warning":"A dangerous thunderstorm with big winds (58+ mph) and/or large hail (1\"+) is happening now or about to. Get inside, away from windows.","Severe Thunderstorm Watch":"Big storms could form in the next few hours. Watch the sky, charge your phone, bring in outdoor stuff.","Flash Flood Warning":"Fast, dangerous flooding is happening or about to. Do NOT drive through standing water — people die doing that. Head for higher ground.","Flash Flood Watch":"Heavy rain could cause sudden flooding. If you're near a creek, low road, or basement, pay attention.","Flood Warning":"Rivers, streams, or streets are flooding. Avoid flooded roads and basements.","Flood Watch":"Flooding is possible over the next day or two. Keep an eye on waterways near you.","Coastal Flood Warning":"Ocean water is pushing into coastal neighborhoods. Move cars, get off the beach, don't drive in salt water.","Coastal Flood Advisory":"Minor coastal flooding at high tide. Move your car if you park near the water.","Winter Storm Warning":"Heavy snow or ice is coming. Roads will be bad. Stay home if you can, have food and water, dress warm.","Winter Storm Watch":"A big winter storm is possible in the next day or two. Get groceries, charge batteries, check on older neighbors.","Winter Weather Advisory":"Some snow, sleet, or freezing rain is coming. Roads may be slick. Leave early, drive slow.","Ice Storm Warning":"Ice will coat everything. Power will probably go out. Roads are a skating rink. Stay home if possible.","Blizzard Warning":"Heavy snow + high winds + near-zero visibility. Don't drive. If you must, tell someone your route.","Wind Chill Warning":"It's dangerously cold. Bare skin can freeze in minutes. Bring pets inside, check on the elderly, cover exposed skin.","Wind Chill Advisory":"Very cold outside. Dress in layers, cover ears and fingers.","Extreme Cold Warning":"Life-threatening cold. Limit time outside. Bring pets in.","Frost Advisory":"Tonight will drop cold enough to frost plants. Cover tomatoes, flowers, anything you want to keep alive.","Freeze Warning":"A hard freeze is coming. Cover plants, drip outdoor faucets, drain garden hoses.","Red Flag Warning":"Fire danger is extreme. Do NOT burn anything outside. Even a cigarette butt can start a wildfire.","Fire Weather Watch":"Weather will soon be perfect for wildfires. No burning, be careful with anything that sparks.","Heat Advisory":"It's going to be dangerously hot. Drink water, wear light clothes, check on older neighbors, never leave kids or pets in cars.","Excessive Heat Warning":"Life-threatening heat. Stay inside with AC if you can. The heat KILLS more people than any other weather event.","Excessive Heat Watch":"A dangerous heat wave is possible in the next couple of days. Plan now — water, cool places, phone friends who are alone.","Air Quality Alert":"The air is bad today. Kids, older folks, and anyone with asthma should stay inside. Skip the outdoor workout.","Dense Fog Advisory":"Hard to see more than a quarter mile. Slow down, use low beams, don't tailgate.","High Wind Warning":"Winds will be strong enough to knock down trees, power lines, and unsecured lawn furniture. Put away patio stuff. Watch for falling branches.","Wind Advisory":"It'll be windy enough that driving a high-profile vehicle (box truck, RV) gets sketchy. Secure light outdoor items.","Small Craft Advisory":"If you have a small boat — don't. Stay in port or at the dock.","Gale Warning":"Winds at sea will be 34-47 knots. Small-to-medium boats should be in port.","Storm Warning":"Winds at sea 48-63 knots. Even big vessels stay in.","Hurricane Warning":"A hurricane is hitting within 36 hours. If evacuation is ordered, GO. Do not ride it out on the coast.","Hurricane Watch":"A hurricane may hit within 48 hours. Fill gas tanks, pick up cash, know your evacuation route.","Tropical Storm Warning":"Tropical storm (39-73 mph) is hitting within 36 hours. Expect heavy rain, power outages, flooding.","Tropical Storm Watch":"A tropical storm may hit within 48 hours. Start prepping now.","Hydrologic Outlook":"A heads-up from the weather service about rivers or water levels. No immediate action, just keep reading.","Special Weather Statement":"A non-emergency heads-up. The weather people noticed something worth mentioning — like cold fog, a change in trend, or a brief storm.","Marine Weather Statement":"A heads-up for boats about changing conditions. Check the actual text before going out.","Rip Current Statement":"Ocean currents will pull you out. Swim parallel to shore if caught, don't fight it. Stick to lifeguarded beaches.","Beach Hazards Statement":"Swimming today is risky — waves, currents, or water temperature. Listen to lifeguards.","Dense Smoke Advisory":"Wildfire smoke is making the air unhealthy. Stay inside if you can, especially with breathing issues.","Freezing Fog Advisory":"Fog that freezes on the road. Black ice. Drive carefully.","Lake Wind Advisory":"Wind on inland lakes making small boats unsafe.","Hazardous Weather Outlook":"Here's what the weather people are watching for the next few days. No action yet.","Dust Storm Warning":"A wall of dust is moving in. Pull over, turn off lights and engine, wait it out.","Blowing Dust Advisory":"Dust cutting visibility. Drive slow, use low beams.","Storm Surge Warning":"Ocean water will push inland from a storm. Life-threatening flooding. Evacuate if told to.","Special Marine Warning":"A short-term dangerous storm on the water. Get off the water if you can."};
@@ -95,15 +241,110 @@ function relTime(iso){if(!iso)return"";const d=(new Date(iso)-Date.now())/1000;c
 function el(tag,attrs,children){const e=document.createElement(tag);for(const k in(attrs||{})){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}for(const c of(children||[]))if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c);return e;}
 function renderSummary(features){const counts={extreme:0,severe:0,moderate:0,minor:0,unknown:0};features.forEach(f=>{counts[sevClass(f.properties.severity)]++});const host=document.getElementById("summary");host.textContent="";host.appendChild(card("total",features.length,"Total alerts"));["extreme","severe","moderate","minor"].forEach(k=>{if(counts[k]>0)host.appendChild(card(k,counts[k],k[0].toUpperCase()+k.slice(1)));});document.getElementById("ssect").style.display=features.length?"block":"none";}
 function card(cls,num,lbl){return el("div",{class:"scard "+cls},[el("div",{class:"num",text:String(num)}),el("div",{class:"lbl",text:lbl})]);}
-function renderAlerts(features){const host=document.getElementById("alerts");host.textContent="";if(!features.length){const e=el("div",{class:"empty"},[el("div",{class:"icon",text:"☀️"}),el("h3",{style:"margin:0 0 8px;font-size:22px",text:"All clear across Virginia."}),el("p",{style:"color:var(--dim);margin:0",text:"No active National Weather Service alerts right now. This page refreshes every minute."})]);host.appendChild(e);return;}
+function renderAlerts(features){const host=document.getElementById("alerts");host.textContent="";if(!features.length){host.appendChild(el("div",{class:"empty"},[el("div",{class:"icon",text:"☀️"}),el("h3",{style:"margin:0 0 8px;font-size:22px",text:"All clear across Virginia."}),el("p",{style:"color:var(--dim);margin:0",text:"No active National Weather Service alerts right now. This page refreshes every minute."})]));return;}
 const order={extreme:0,severe:1,moderate:2,minor:3,unknown:4};features.sort((a,b)=>(order[sevClass(a.properties.severity)]??9)-(order[sevClass(b.properties.severity)]??9));
 features.forEach(f=>{const p=f.properties;const sc=sevClass(p.severity);const a=el("article",{class:"alert "+sc});
-const h=el("div",{class:"ahead"},[el("h2",{class:"atitle",text:p.event||"Weather Alert"}),el("span",{class:"badge "+sc,text:p.severity||"Unknown"})]);a.appendChild(h);
-const plain=el("div",{class:"plain"},[el("span",{class:"label",text:"What this means in plain English"}),document.createTextNode(plainEnglish(p.event,p.headline))]);a.appendChild(plain);
+a.appendChild(el("div",{class:"ahead"},[el("h2",{class:"atitle",text:p.event||"Weather Alert"}),el("span",{class:"badge "+sc,text:p.severity||"Unknown"})]));
+a.appendChild(el("div",{class:"plain"},[el("span",{class:"label",text:"What this means in plain English"}),document.createTextNode(plainEnglish(p.event,p.headline))]));
 const meta=el("div",{class:"ameta"});meta.appendChild(el("span",{text:"📍 "+(p.areaDesc||"Virginia")}));meta.appendChild(el("span",{text:"🕐 Issued "+fmtTime(p.sent)}));if(p.expires)meta.appendChild(el("span",{text:"⏳ Expires "+relTime(p.expires)+" ("+fmtTime(p.expires)+")"}));if(p.senderName)meta.appendChild(el("span",{text:"🛰️ "+p.senderName}));a.appendChild(meta);
 if(p.description){const d=el("details");d.appendChild(el("summary",{text:"Read the full official text ↓"}));const pre=el("pre",{class:"full"});pre.textContent=p.description+(p.instruction?"\n\n— INSTRUCTIONS —\n"+p.instruction:"");d.appendChild(pre);a.appendChild(d);}
 host.appendChild(a);});}
-async function tick(){const s=document.getElementById("status");const u=document.getElementById("updated");try{s.textContent="Fetching live feed…";const r=await fetch(API,{headers:{"Accept":"application/geo+json"}});if(!r.ok)throw new Error("NWS returned "+r.status);const d=await r.json();const features=d.features||[];renderSummary(features);renderAlerts(features);const n=features.length;s.textContent=n===0?"All clear":n+" active alert"+(n===1?"":"s");u.textContent="Updated "+new Date().toLocaleTimeString();}catch(err){const host=document.getElementById("alerts");host.textContent="";const e=el("div",{class:"err"},[el("h3",{style:"margin:0 0 8px;color:var(--extreme)",text:"Can't reach the National Weather Service."}),el("p",{style:"color:var(--dim);margin:0",text:"Error: "+err.message+". Trying again in 60 seconds."})]);host.appendChild(e);s.textContent="Feed down — retrying";}}
+async function tick(){const s=document.getElementById("status");const u=document.getElementById("updated");try{s.textContent="Fetching live feed…";const r=await fetch(API,{headers:{"Accept":"application/geo+json"}});if(!r.ok)throw new Error("NWS returned "+r.status);const d=await r.json();const features=d.features||[];renderSummary(features);renderAlerts(features);const n=features.length;s.textContent=n===0?"All clear":n+" active alert"+(n===1?"":"s");u.textContent="Updated "+new Date().toLocaleTimeString();}catch(err){const host=document.getElementById("alerts");host.textContent="";host.appendChild(el("div",{class:"err"},[el("h3",{style:"margin:0 0 8px;color:var(--extreme)",text:"Can't reach the National Weather Service."}),el("p",{style:"color:var(--dim);margin:0",text:"Error: "+err.message+". Trying again in 60 seconds."})]));s.textContent="Feed down — retrying";}}
 tick();setInterval(tick,60000);
+
+// Code tabs
+const CODE={
+curl:{file:"fetch.sh",code:`<span class="com"># One curl. No auth. No key. Virginia only.</span>
+<span class="kw">curl</span> <span class="op">-s</span> <span class="str">"https://api.weather.gov/alerts/active?area=VA"</span> \\
+  <span class="op">-H</span> <span class="str">"Accept: application/geo+json"</span> \\
+  | jq <span class="str">'.features[] | {event: .properties.event, severity: .properties.severity, area: .properties.areaDesc}'</span>`},
+js:{file:"fetch.js",code:`<span class="com">// Vanilla browser JS. No libraries. Refreshes client-side.</span>
+<span class="kw">async function</span> <span class="fn">getAlerts</span>() {
+  <span class="kw">const</span> r = <span class="kw">await</span> <span class="fn">fetch</span>(
+    <span class="str">"https://api.weather.gov/alerts/active?area=VA"</span>,
+    { headers: { <span class="str">"Accept"</span>: <span class="str">"application/geo+json"</span> } }
+  );
+  <span class="kw">const</span> data = <span class="kw">await</span> r.<span class="fn">json</span>();
+  <span class="kw">return</span> data.features.<span class="fn">map</span>(f => ({
+    event: f.properties.event,
+    severity: f.properties.severity,
+    area: f.properties.areaDesc
+  }));
+}
+
+<span class="com">// Poll every 60s</span>
+<span class="fn">setInterval</span>(<span class="kw">async</span> () => {
+  <span class="kw">const</span> alerts = <span class="kw">await</span> <span class="fn">getAlerts</span>();
+  <span class="fn">console.log</span>(<span class="str">\`\${alerts.length} active VA alerts\`</span>);
+}, <span class="num">60000</span>);`},
+py:{file:"fetch.py",code:`<span class="com"># Python 3, stdlib only. No requests, no anything.</span>
+<span class="kw">import</span> urllib.request, json
+
+<span class="kw">def</span> <span class="fn">get_alerts</span>():
+    req = urllib.request.<span class="fn">Request</span>(
+        <span class="str">"https://api.weather.gov/alerts/active?area=VA"</span>,
+        headers={<span class="str">"User-Agent"</span>: <span class="str">"my-app (you@example.com)"</span>,
+                 <span class="str">"Accept"</span>: <span class="str">"application/geo+json"</span>}
+    )
+    <span class="kw">with</span> urllib.request.<span class="fn">urlopen</span>(req) <span class="kw">as</span> r:
+        data = json.<span class="fn">loads</span>(r.<span class="fn">read</span>())
+    <span class="kw">return</span> [{
+        <span class="str">"event"</span>: f[<span class="str">"properties"</span>][<span class="str">"event"</span>],
+        <span class="str">"severity"</span>: f[<span class="str">"properties"</span>][<span class="str">"severity"</span>],
+        <span class="str">"area"</span>: f[<span class="str">"properties"</span>][<span class="str">"areaDesc"</span>],
+    } <span class="kw">for</span> f <span class="kw">in</span> data.<span class="fn">get</span>(<span class="str">"features"</span>, [])]
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="kw">for</span> a <span class="kw">in</span> <span class="fn">get_alerts</span>():
+        <span class="fn">print</span>(<span class="str">f"[</span>{a[<span class="str">'severity'</span>]}<span class="str">] </span>{a[<span class="str">'event'</span>]}<span class="str"> — </span>{a[<span class="str">'area'</span>]}<span class="str">"</span>)`},
+go:{file:"main.go",code:`<span class="kw">package</span> main
+
+<span class="kw">import</span> (
+    <span class="str">"encoding/json"</span>
+    <span class="str">"fmt"</span>
+    <span class="str">"net/http"</span>
+)
+
+<span class="kw">type</span> Resp <span class="kw">struct</span> {
+    Features []<span class="kw">struct</span> {
+        Properties <span class="kw">struct</span> {
+            Event, Severity, AreaDesc <span class="kw">string</span>
+        } <span class="str">\`json:"properties"\`</span>
+    } <span class="str">\`json:"features"\`</span>
+}
+
+<span class="kw">func</span> <span class="fn">main</span>() {
+    req, _ := http.<span class="fn">NewRequest</span>(<span class="str">"GET"</span>,
+        <span class="str">"https://api.weather.gov/alerts/active?area=VA"</span>, <span class="kw">nil</span>)
+    req.Header.<span class="fn">Set</span>(<span class="str">"Accept"</span>, <span class="str">"application/geo+json"</span>)
+    req.Header.<span class="fn">Set</span>(<span class="str">"User-Agent"</span>, <span class="str">"my-app (you@example.com)"</span>)
+    r, _ := http.<span class="fn">DefaultClient</span>.<span class="fn">Do</span>(req)
+    <span class="kw">defer</span> r.Body.<span class="fn">Close</span>()
+    <span class="kw">var</span> data Resp
+    json.<span class="fn">NewDecoder</span>(r.Body).<span class="fn">Decode</span>(&amp;data)
+    <span class="kw">for</span> _, f := <span class="kw">range</span> data.Features {
+        fmt.<span class="fn">Printf</span>(<span class="str">"[%s] %s — %s\n"</span>,
+            f.Properties.Severity, f.Properties.Event, f.Properties.AreaDesc)
+    }
+}`},
+node:{file:"fetch.mjs",code:`<span class="com">// Node.js 18+. Built-in fetch, no deps.</span>
+<span class="kw">const</span> r = <span class="kw">await</span> <span class="fn">fetch</span>(
+  <span class="str">"https://api.weather.gov/alerts/active?area=VA"</span>,
+  { headers: {
+      <span class="str">"User-Agent"</span>: <span class="str">"my-app (you@example.com)"</span>,
+      <span class="str">"Accept"</span>: <span class="str">"application/geo+json"</span>
+  }}
+);
+<span class="kw">const</span> data = <span class="kw">await</span> r.<span class="fn">json</span>();
+
+<span class="kw">for</span> (<span class="kw">const</span> f <span class="kw">of</span> data.features) {
+  <span class="kw">const</span> { event, severity, areaDesc } = f.properties;
+  <span class="fn">console.log</span>(<span class="str">\`[\${severity}] \${event} — \${areaDesc}\`</span>);
+}`}
+};
+function showTab(key){const c=CODE[key];document.getElementById("fname").textContent=c.file;document.getElementById("codebox").innerHTML="<code>"+c.code+"</code>";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.t===key));}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showTab(t.dataset.t)));
+showTab("curl");
+document.getElementById("copy").addEventListener("click",async(e)=>{const txt=document.getElementById("codebox").textContent;try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied!";e.target.classList.add("copied");setTimeout(()=>{e.target.textContent="Copy";e.target.classList.remove("copied");},1400);}catch{e.target.textContent="Select + Copy"}});
 </script>
 </body></html>
